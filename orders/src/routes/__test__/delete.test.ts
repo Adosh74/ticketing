@@ -5,9 +5,11 @@ import { app } from '../../app';
 import { Order } from '../../models/order';
 import { OrderStatus } from '@mshebltickets/common';
 import { natsWrapper } from '../../nats-wrapper';
+import mongoose from 'mongoose';
 
 it('marks ana order as cancelled', async () => {
 	const ticket = Ticket.build({
+		id: new mongoose.Types.ObjectId().toHexString(),
 		title: 'aaa',
 		price: 25,
 	});
@@ -33,6 +35,7 @@ it('marks ana order as cancelled', async () => {
 
 it('emit order cancelled event', async () => {
 	const ticket = Ticket.build({
+		id: new mongoose.Types.ObjectId().toHexString(),
 		title: 'aaa',
 		price: 25,
 	});

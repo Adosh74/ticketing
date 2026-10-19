@@ -3,9 +3,11 @@ import request from 'supertest';
 import { expect, it } from '@jest/globals';
 import { Ticket } from '../../models/ticket';
 import { app } from '../../app';
+import mongoose from 'mongoose';
 
 const buildTicket = async () => {
 	const ticket = Ticket.build({
+		id: new mongoose.Types.ObjectId().toHexString(),
 		title: 'CCC',
 		price: 25,
 	});

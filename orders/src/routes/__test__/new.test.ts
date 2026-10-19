@@ -1,4 +1,4 @@
-import { Types } from 'mongoose';
+import mongoose, { Types } from 'mongoose';
 import { expect, it } from '@jest/globals';
 import request from 'supertest';
 import { app } from '../../app';
@@ -19,6 +19,7 @@ it('return an error if ticket does not exist', async () => {
 
 it('return an error if ticket is already reserved', async () => {
 	const ticket = Ticket.build({
+		id: new mongoose.Types.ObjectId().toHexString(),
 		price: 20,
 		title: 'aaa',
 	});
@@ -43,6 +44,7 @@ it('return an error if ticket is already reserved', async () => {
 
 it('reserve a ticket', async () => {
 	const ticket = Ticket.build({
+		id: new mongoose.Types.ObjectId().toHexString(),
 		price: 20,
 		title: 'aaa',
 	});
@@ -58,6 +60,7 @@ it('reserve a ticket', async () => {
 
 it('emit order created event', async () => {
 	const ticket = Ticket.build({
+		id: new mongoose.Types.ObjectId().toHexString(),
 		price: 20,
 		title: 'aaa',
 	});

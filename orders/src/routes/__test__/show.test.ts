@@ -2,10 +2,11 @@ import request from 'supertest';
 import { expect, it } from '@jest/globals';
 import { Ticket } from '../../models/ticket';
 import { app } from '../../app';
-import { Types } from 'mongoose';
+import mongoose, { Types } from 'mongoose';
 
 it('fetch user order', async () => {
 	const ticket = Ticket.build({
+		id: new mongoose.Types.ObjectId().toHexString(),
 		title: 'aa',
 		price: 25,
 	});
@@ -29,6 +30,7 @@ it('fetch user order', async () => {
 
 it('return an error if user try fetch order not exist', async () => {
 	const ticket = Ticket.build({
+		id: new mongoose.Types.ObjectId().toHexString(),
 		title: 'aa',
 		price: 25,
 	});
@@ -50,6 +52,7 @@ it('return an error if user try fetch order not exist', async () => {
 
 it('return an error if user try fetch other user order', async () => {
 	const ticket = Ticket.build({
+		id: new mongoose.Types.ObjectId().toHexString(),
 		title: 'aa',
 		price: 25,
 	});
